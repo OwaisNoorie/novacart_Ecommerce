@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NovaMart — Simple E‑Commerce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="logo">🛍️</div>
+        <span>NovaMart</span>
+      </div>
+      <div class="search">
+        <input id="searchInput" type="text" placeholder="Search products…" />
+      </div>
+      <div class="actions">
+        <button id="themeToggle" aria-label="Toggle theme">🌓</button>
+        <button id="cartBtn" class="cart-btn" aria-label="Open cart">
+          <span>Cart</span><strong id="cartCount">0</strong>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <h1>Design-first shopping.</h1>
+        <p>Minimal, clean, and fast. Browse curated items with a delightful, modern UI.</p>
+        <a href="#products" class="cta">Shop now</a>
+      </div>
+      <div class="hero-art"></div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div id="chips" class="chips"></div>
+    <section id="products" class="grid"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> NovaMart. Built with HTML/CSS/JS.</p>
+    </div>
+  </footer>
+
+  <aside id="cartDrawer" class="drawer">
+    <div class="drawer-header">
+      <h3>Your cart</h3>
+      <button id="closeCart" aria-label="Close cart">✕</button>
+    </div>
+    <div id="cartItems" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <div class="line">
+        <span>Subtotal</span>
+        <strong id="subtotal">₹0</strong>
+      </div>
+      <button id="checkoutBtn" class="checkout">Checkout</button>
+    </div>
+  </aside>
+
+  <div id="overlay" class="overlay"></div>
+
+  <dialog id="checkoutDialog" class="dialog">
+    <form id="checkoutForm" method="dialog">
+      <h3>Checkout</h3>
+      <label>Name <input required name="name" /></label>
+      <label>Email <input required type="email" name="email" /></label>
+      <label>Address <textarea required name="address" rows="3"></textarea></label>
+      <button type="submit" class="primary">Place order</button>
+      <button type="button" id="cancelCheckout" class="ghost">Cancel</button>
+    </form>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
